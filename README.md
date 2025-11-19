@@ -1,41 +1,55 @@
-### Bren Corporation Customizations
+📌 Bren Corporation Customizations
 
-This app extends and customizes ERPNext to support project-specific workflows, additional doctypes, UI modifications, automation rules, and business logic enhancements. It allows seamless integration of new features, overrides of existing behavior, and tailored configurations without affecting ERPNext core. The app is designed to maintain clean separation of custom code, making updates manageable and ensuring consistent performance across deployments.
+Custom Frappe/ERPNext app containing business-specific features and API endpoints for Bren Corporation.
+This app extends ERPNext by adding validation logic, data normalization utilities, and public APIs.
 
-### Installation
+🚀 Features
+1. Public API to Create Lead (allow_guest=True)
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+A whitelisted API endpoint is provided to create Leads from external systems (mobile apps, websites, or third-party integrations).
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app bren_corporation_customizations
+Supported fields:
+
+```
+first_name
+last_name
+mobile_no
+email_id
+project_name
+source_name
 ```
 
-### Contributing
+2. Mobile Number Normalization
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+The mobile number is cleaned by removing all non-digit characters and extracting the last 10 digits.
 
-```bash
-cd apps/bren_corporation_customizations
-pre-commit install
+Examples handled:
+
++91 9988990099
+
++919988990099
+
+9988990099
+
+All convert to:
+
+```
+9988990099
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+🧩 API Endpoint
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+Method: POST
+URL:```/api/method/bren_corporation_customizations.api.lead.create_lead```
 
-### CI
-
-This app can use GitHub Actions for CI. The following workflows are configured:
-
-- CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
-
-
-### License
-
-mit
+Payload Example:
+```
+{
+    "first_name": "Rahul",
+    "last_name": "Menon",
+    "mobile_no": "+91 98765 43210",
+    "email_id": "rahul@example.com",
+    "company_name": "Bright Solutions",
+    "source": "Website"
+}
+```
